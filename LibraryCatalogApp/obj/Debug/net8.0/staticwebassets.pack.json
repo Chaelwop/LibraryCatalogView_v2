@@ -1,0 +1,41 @@
+{
+  "Files": [
+    {
+      "Id": "/home/ubuntu/LibraryCatalogApp/LibraryCatalogApp/wwwroot/admin.html",
+      "PackagePath": "staticwebassets/admin.html"
+    },
+    {
+      "Id": "/home/ubuntu/LibraryCatalogApp/LibraryCatalogApp/wwwroot/index.html",
+      "PackagePath": "staticwebassets/index.html"
+    },
+    {
+      "Id": "/home/ubuntu/LibraryCatalogApp/LibraryCatalogApp/wwwroot/register.html",
+      "PackagePath": "staticwebassets/register.html"
+    },
+    {
+      "Id": "/home/ubuntu/LibraryCatalogApp/LibraryCatalogApp/wwwroot/student.html",
+      "PackagePath": "staticwebassets/student.html"
+    },
+    {
+      "Id": "/home/ubuntu/LibraryCatalogApp/LibraryCatalogApp/wwwroot/style.css",
+      "PackagePath": "staticwebassets/style.css"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.LibraryCatalogApp.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.build.LibraryCatalogApp.props",
+      "PackagePath": "build\\LibraryCatalogApp.props"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.buildMultiTargeting.LibraryCatalogApp.props",
+      "PackagePath": "buildMultiTargeting\\LibraryCatalogApp.props"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.buildTransitive.LibraryCatalogApp.props",
+      "PackagePath": "buildTransitive\\LibraryCatalogApp.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

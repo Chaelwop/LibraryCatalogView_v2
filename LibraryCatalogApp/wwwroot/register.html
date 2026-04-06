@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Catalog Registration</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="login-form">
+        <h2 style="text-align: center;">Create Account</h2>
+        <div id="successMessage" style="color: green; margin-bottom: 10px; text-align: center; display: none; padding: 10px; background-color: #d4edda; border-radius: 4px;">Account created successfully! Redirecting to login...</div>
+        <div id="errorMessage" style="color: red; margin-bottom: 10px; text-align: center; display: none; padding: 10px; background-color: #f8d7da; border-radius: 4px;"></div>
+        
+        <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" placeholder="Choose a username" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Enter password" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="confirmPassword">Confirm Password</label>
+            <input type="password" id="confirmPassword" placeholder="Confirm password" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="role">Account Type</label>
+            <select id="role" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box;">
+                <option value="Student">Student</option>
+                <option value="Admin">Admin</option>
+            </select>
+        </div>
+        
+        <button onclick="register()" style="width: 100%; margin-bottom: 10px;">Register</button>
+        <p style="text-align: center; font-size: 14px; color: #666;">
+            Already have an account? <a href="index.html" style="color: #28a745; text-decoration: none;">Login here</a>
+        </p>
+    </div>
+
+    <script>
+        async function register() {
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const role = document.getElementById('role').value;
+            const errorDiv = document.getElementById('errorMessage');
+            const successDiv = document.getElementById('successMessage');
+
+            // Clear previous messages
+            errorDiv.style.display = 'none';
+            successDiv.style.display = 'none';
+
+            // Validation
+            if (!username || !password || !confirmPassword) {
+                errorDiv.innerText = 'Please fill in all fields.';
+                errorDiv.style.display = 'block';
+                return;
+            }
+
+            if (username.length < 3) {
+                errorDiv.innerText = 'Username must be at least 3 characters long.';
+                errorDiv.style.display = 'block';
+                return;
+            }
+
+            if (password.length < 6) {
+                errorDiv.innerText = 'Password must be at least 6 characters long.';
+                errorDiv.style.display = 'block';
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                errorDiv.innerText = 'Passwords do not match.';
+                errorDiv.style.display = 'block';
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password, role })
+                });
+
+                if (response.ok) {
+                    successDiv.style.display = 'block';
+                    document.getElementById('username').value = '';
+                    document.getElementById('password').value = '';
+                    document.getElementById('confirmPassword').value = '';
+                    
+                    setTimeout(() => {
+                        window.location.href = 'index.html';
+                    }, 2000);
+                } else if (response.status === 409) {
+                    errorDiv.innerText = 'Username already exists. Please choose a different one.';
+                    errorDiv.style.display = 'block';
+                } else {
+                    errorDiv.innerText = 'Registration failed. Please try again.';
+                    errorDiv.style.display = 'block';
+                }
+            } catch (err) {
+                console.error('Registration error:', err);
+                errorDiv.innerText = 'Server error. Please try again.';
+                errorDiv.style.display = 'block';
+            }
+        }
+
+        // Allow Enter key to submit
+        document.getElementById('confirmPassword').addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                register();
+            }
+        });
+    </script>
+</body>
+</html>

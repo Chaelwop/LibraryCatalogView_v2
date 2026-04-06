@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Catalog Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="login-form">
+        <h2 style="text-align: center;">Library Catalog Login</h2>
+        <div id="loginError" style="color: red; margin-bottom: 10px; text-align: center; display: none; padding: 10px; background-color: #f8d7da; border-radius: 4px;">Invalid credentials!</div>
+        <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" placeholder="Enter username (admin/student)">
+        </div>
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Enter password (admin123/student123)">
+        </div>
+        <button onclick="login()" style="width: 100%; margin-bottom: 10px;">Login</button>
+        <p style="text-align: center; font-size: 14px; color: #666; margin-bottom: 15px;">
+            Don't have an account? <a href="register.html" style="color: #28a745; text-decoration: none; font-weight: bold;">Register here</a>
+        </p>
+        <hr style="margin: 15px 0;">
+        <p style="text-align: center; font-size: 13px; color: #999;">
+            <strong>Demo Credentials:</strong><br>
+            Admin: admin / admin123<br>
+            Student: student / student123
+        </p>
+    </div>
+
+    <script>
+        async function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorDiv = document.getElementById('loginError');
+
+            try {
+                const response = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    localStorage.setItem('userRole', data.role);
+                    localStorage.setItem('username', username);
+                    if (data.role === 'Admin') {
+                        window.location.href = 'admin.html';
+                    } else {
+                        window.location.href = 'student.html';
+                    }
+                } else {
+                    errorDiv.style.display = 'block';
+                }
+            } catch (err) {
+                console.error('Login error:', err);
+                errorDiv.innerText = 'Server error. Please try again.';
+                errorDiv.style.display = 'block';
+            }
+        }
+
+        // Allow Enter key to submit
+        document.getElementById('password').addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                login();
+            }
+        });
+    </script>
+</body>
+</html>
